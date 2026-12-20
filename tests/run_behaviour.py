@@ -89,6 +89,16 @@ EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]")
 HASHTAG_RE = re.compile(r"(?<![\w/])#\w+")
 URL_RE = re.compile(r"https?://\S+")
 FILLER = ["thrilled", "excited to share", "excited to announce", "game-changer", "game changer", "not just"]
+AI_TELLS_RE = re.compile(
+    r"\b(leverag\w*|navigat\w*|unlock\w*|empower\w*|delv\w*|tapestry|synergy|deep dive|streamlin\w*|"
+    r"foster\w*|robust|holistic|landscape|paradigm|resonat\w*|comprehensive|catalyst|"
+    r"utilis\w*|facilitat\w*|commenc\w*|prior to|in order to|furthermore|moreover|additionally|"
+    r"that being said|with that in mind|fast-paced world|in an era where|worth noting|let me share|"
+    r"here's the thing|at the end of the day|a testament to|serves as a reminder|without further ado|"
+    r"first and foremost|last but not least|moving forward|in conclusion|here's to|the journey continues|"
+    r"have you ever wondered|picture this|imagine)\b",
+    re.I,
+)
 US_SPELLINGS = ["organiz", "color", "favorit", "recogniz", "realiz", "center for", "centers"]
 LENGTH = {"promo": (600, 1000), "recap": (400, 1300)}
 
@@ -180,6 +190,8 @@ def check_reply(case, run):
         (len(hashtags) <= 3, f"0-3 hashtags ({len(hashtags)})"),
         (all(i >= len(non_empty) - 2 for i in hashtag_lines), "hashtags only at the end"),
         (not any(f in lower for f in FILLER), "no filler openers or 'not just X'"),
+        (not AI_TELLS_RE.search(text.replace("\u2019", "'")),
+         f"no AI tell words or phrases ({sorted({m.lower() for m in AI_TELLS_RE.findall(text.replace(chr(8217), chr(39)))})})"),
         (bool(non_empty) and not non_empty[0].endswith("?"), "hook isn't a question"),
         (bool(non_empty) and case["hook"].lower() in non_empty[0].lower(),
          f"hook states the thing (first line has '{case['hook']}')"),
