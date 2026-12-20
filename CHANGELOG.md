@@ -6,6 +6,10 @@ Versions of the `linkedin-post-writer` skill. The version lives in `metadata.ver
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 1.1.0 - 2026-12-21
+
+- If the request doesn't say what kind of post it wants, for example a bare slash command, the skill asks: event promo, recap/thank-you or something else. It asks for the event link or details in the same message. Requests that already name the type go straight to drafting.
+
 ## 1.0.0 - 2026-12-21
 
 First release.
