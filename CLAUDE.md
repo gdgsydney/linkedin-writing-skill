@@ -4,20 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A single Claude skill, `linkedin-post-writer`, that drafts LinkedIn posts (event promos, recaps, thank-yous) for GDG Sydney. There is no code, build, lint or test step: the product is the markdown in `linkedin-post-writer/SKILL.md`.
+A single agent skill, `linkedin-post-writer`, that drafts LinkedIn posts (event promos, recaps, thank-yous) for GDG Sydney. There is no code, build, lint or test step: the product is the markdown in `linkedin-post-writer/SKILL.md`.
+
+The skill must stay portable across agents, not just Claude. It follows the open Agent Skills format (agentskills.io): `name` and `description` frontmatter, with `name` matching the folder. Keep the body free of Claude-specific tools or wording, and don't assume the agent can browse. The README also tells people with no skills support to paste the body in as custom instructions, so it has to read well on its own.
 
 ## Structure
 
-- `linkedin-post-writer/SKILL.md` is the whole skill. Its YAML frontmatter (`name`, `description`) is what Claude uses to decide when to trigger the skill, so changes to `description` change when it fires. The body holds voice, format rules, post-type structures, process and a pre-send checklist.
+- `linkedin-post-writer/SKILL.md` is the whole skill. Its YAML frontmatter (`name`, `description`) is what agents use to decide when to trigger the skill, so changes to `description` change when it fires. Keep `description` quoted: it contains a colon, and strict YAML parsers reject that unquoted. The body holds voice, format rules, post-type structures, process and a pre-send checklist.
 - `README.md` documents install and customisation for end users. Keep it in step if install steps or the skill's scope change.
 
 ## Packaging
+
+Only claude.ai needs a build step. Other tools take the folder as is.
 
 ```bash
 # claude.ai / desktop: upload the resulting file under Settings > Capabilities > Skills
 zip -r linkedin-post-writer.skill linkedin-post-writer
 
-# Claude Code: install locally to try changes
+# Claude Code (or any tool's skills directory): install locally to try changes
 cp -r linkedin-post-writer ~/.claude/skills/
 ```
 
