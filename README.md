@@ -6,7 +6,13 @@ It uses the open [Agent Skills](https://agentskills.io) format (a folder with a 
 
 ## Install
 
-**Tools with skills support:** copy the `linkedin-post-writer` folder into the tool's skills directory. Check your tool's docs for the path. For example, Claude Code:
+**Agents that can run commands** (Claude Code, Codex, Cursor's agent and similar): paste this prompt and the agent installs the skill in its own skills directory.
+
+```text
+Install the agent skill from https://github.com/gdgsydney/linkedin-writing-skill: copy the linkedin-post-writer folder (not the whole repo) into your skills directory for all my projects, then tell me the path you installed it to.
+```
+
+**Tools with skills support (manual install):** copy the `linkedin-post-writer` folder into the tool's skills directory. Check your tool's docs for the path. For example, Claude Code:
 
 ```bash
 cp -r linkedin-post-writer ~/.claude/skills/
