@@ -35,4 +35,16 @@ cp -r linkedin-post-writer ~/.claude/skills/
 
 ## Versioning
 
-Any change to `SKILL.md` gets a version bump in `metadata.version` and a matching entry at the top of `CHANGELOG.md`, in the same commit. The CHANGELOG header explains which changes count as major, minor or patch. Installed copies are snapshots that don't update themselves, so the version number is how people tell whether theirs is out of date. Releases are tagged `vX.Y.Z` in git.
+Any change to `SKILL.md` gets a version bump in `metadata.version` and a matching entry at the top of `CHANGELOG.md`, in the same commit. The CHANGELOG header explains which changes count as major, minor or patch. Installed copies are snapshots that don't update themselves, so the version number is how people tell whether theirs is out of date.
+
+## Releasing
+
+The skill's update check (Process step 6 in `SKILL.md`) reads the latest GitHub Release from `https://api.github.com/repos/gdgsydney/linkedin-writing-skill/releases/latest`. A tag or a push to `main` alone doesn't notify anyone. A version is released only when its GitHub Release exists. Pushing and releasing are outward-facing, so ask before doing them.
+
+1. Commit the change with its `metadata.version` bump and `CHANGELOG.md` entry.
+2. Tag it: `git tag -a vX.Y.Z -m "linkedin-post-writer X.Y.Z"`. The tag must match `metadata.version`.
+3. Push the commit and tag: `git push --follow-tags origin main`.
+4. Create the Release from the changelog entry: `gh release create vX.Y.Z --verify-tag --title "linkedin-post-writer X.Y.Z" --notes-file <file with that entry's bullets> --latest`.
+5. Confirm the API URL above returns the new `tag_name`.
+
+If the repo is renamed or moved, update the URLs in `SKILL.md` step 6 and in the README in the same release.
