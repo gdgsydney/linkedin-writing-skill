@@ -32,3 +32,7 @@ cp -r linkedin-post-writer ~/.claude/skills/
 - The rules in `SKILL.md` apply to the skill's own prose too: Australian spelling, plain words, no em dashes, no emojis.
 - Keep rules consistent across sections. The format rules, post-type structures and the closing checklist overlap on purpose (e.g. hashtag limit, link on its own line); a change to one usually needs the others updated.
 - The README suggests adding real example posts under an "Examples" heading in `SKILL.md` to sharpen the voice. Only use posts the user supplies; never invent examples presented as real.
+
+## Versioning
+
+Any change to `SKILL.md` gets a version bump in `metadata.version` and a matching entry at the top of `CHANGELOG.md`, in the same commit. The CHANGELOG header explains which changes count as major, minor or patch. Installed copies are snapshots that don't update themselves, so the version number is how people tell whether theirs is out of date. Releases are tagged `vX.Y.Z` in git.

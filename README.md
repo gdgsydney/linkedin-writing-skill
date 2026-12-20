@@ -30,6 +30,10 @@ zip -r linkedin-post-writer.skill linkedin-post-writer
 
 Ask your assistant to "write a LinkedIn post for [event]" and link the event page (Luma, Meetup, Bevy). If the assistant can browse, it fetches the details and drafts a post. If it can't, paste the event details in.
 
+## Update
+
+Installed copies don't update themselves. Compare `metadata.version` at the top of your installed `SKILL.md` with the latest in [CHANGELOG.md](CHANGELOG.md), and reinstall if yours is older.
+
 ## Customise
 
 Edit `linkedin-post-writer/SKILL.md`. The voice, format rules and post structures are plain markdown. Add one or two real posts you like under an "Examples" heading to sharpen the voice.
