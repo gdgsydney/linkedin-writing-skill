@@ -1,6 +1,8 @@
 ---
 name: linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
+metadata:
+  version: "1.0.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
