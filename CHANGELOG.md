@@ -6,6 +6,11 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 2.2.0 - 2026-12-21
+
+- Keep your own example posts in `gdg-linkedin-post-writer/examples.md` and the skill matches their voice. The file isn't part of the skill, so updating the skill doesn't touch it. Examples set the style only: the skill never copies facts from them, and its rules win where an example breaks one.
+- If you added examples to `SKILL.md` itself, move them into `examples.md` before you update, or the update will replace them.
+
 ## 2.1.0 - 2026-12-21
 
 - New "Don't sound like AI" rules: words and stock phrases to avoid, no linking words between paragraphs, no summary endings, specific details instead of general praise, and lists that don't have to come in threes. The pre-send checklist covers them too.

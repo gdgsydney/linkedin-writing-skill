@@ -3,3 +3,6 @@
 .venv/
 tests/results/
 __pycache__/
+
+# Users keep their own example posts here; updates must never ship or replace it
+gdg-linkedin-post-writer/examples.md

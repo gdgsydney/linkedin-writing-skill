@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -50,6 +50,14 @@ Readers scroll past posts that sound machine-written. Write like the organiser t
 2. Specific highlights (a talk, a demo, something an attendee built).
 3. Thank speakers, venue hosts, volunteers and organisers by name where known. Tag only people the organiser names.
 4. Point to what's next (next event or where to follow along).
+
+## Your examples
+Organisers can keep real posts they like in a file called `examples.md` in the same folder as this file. It's theirs: updates to this skill never include or replace it. If it exists, read it before drafting. If example posts are pasted below these instructions instead, treat them the same way.
+
+- Match the examples' voice, rhythm and length.
+- Use them for style only. Never copy facts, names, dates or links from an example into a new post.
+- Where an example breaks a rule above (an emoji, a long hashtag list), follow the rule.
+- If there's no examples file, carry on without one. Don't mention it.
 
 ## Process
 1. Settle the post type. If the request doesn't make it clear, for example when the skill is started with no details (a bare slash command), ask what kind of post they want: an event promo, a recap/thank-you, or something else. Ask for the event link or details in the same message so it's one question, not two. If the request already says ("promo for our March meetup", "thank-you for last night", a draft to tighten), skip this and carry on. For something else, keep the voice and format rules and follow the closest structure above.
