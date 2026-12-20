@@ -97,6 +97,13 @@ def main():
     check("claude" not in body.lower(), "skill body doesn't mention Claude (keeps it tool-agnostic)")
     check("—" not in text, "SKILL.md has no em dashes (its own rule)")
 
+    # examples.md is the user's own file: shipping one would overwrite theirs on update
+    tracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--", str(SKILL_DIR / "examples.md")],
+        capture_output=True, text=True,
+    ).stdout.strip()
+    check(not tracked, "examples.md isn't tracked in git (it's the user's file)")
+
     # The update check and README must point at this repo
     slug = repo_slug()
     if slug:

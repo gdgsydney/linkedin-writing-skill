@@ -49,10 +49,28 @@ RECAP_DETAILS = (
     "Next event is Build with AI on 13 March 2027."
 )
 
+# A made-up examples.md for testing only. Its facts are deliberately unlike the
+# requests above, so a post that copies any of them has leaked facts from an example.
+EXAMPLES_FIXTURE = """## Promo for our Kotlin night
+
+Kotlin Multiplatform Night, Thursday 4 June, Atlassian Central.
+
+Dana Ferreira is showing how her team shares one codebase across Android and iOS, and what they'd do differently.
+
+Doors at 6pm, talks from 6:30. Pizza's on us.
+
+RSVP here:
+https://lu.ma/kmp-night-example
+
+#GDGSydney
+"""
+EXAMPLE_FACTS = ["Kotlin", "Dana Ferreira", "Atlassian", "4 June", "lu.ma/kmp-night-example", "Pizza"]
+
 # kind: "ask" expects a question back, "promo"/"recap" expect a finished post.
 # must_include: facts from the request that the post has to carry (case-insensitive).
 # expect_skill_tool: True when the request doesn't use the slash command, to test that
 #   the description alone makes the agent load the skill.
+# examples: contents of an examples.md to put next to SKILL.md for this case.
 CASES = [
     {
         "id": "bare-slash-asks-type",
@@ -81,6 +99,14 @@ CASES = [
         "hook": "Build with AI",
         "must_include": ["Build with AI", "13 March", "https://lu.ma/bwai-sydney-2027"],
         "expect_skill_tool": True,
+    },
+    {
+        "id": "promo-with-examples",
+        "prompt": "/gdg-linkedin-post-writer Write a promo post. " + PROMO_DETAILS,
+        "kind": "promo",
+        "hook": "Build with AI",
+        "must_include": ["Build with AI", "13 March", "https://lu.ma/bwai-sydney-2027"],
+        "examples": EXAMPLES_FIXTURE,
     },
 ]
 
@@ -199,6 +225,11 @@ def check_reply(case, run):
         (low <= len(text) <= high, f"length {low}-{high} chars ({len(text)})"),
         (not any(s in lower for s in US_SPELLINGS), "Australian spelling"),
     ]
+    if case.get("examples"):
+        read = any("examples.md" in json.dumps(t["input"]) for t in run["tools"])
+        results.append((read, "read examples.md"))
+        leaked = [f for f in EXAMPLE_FACTS if f.lower() in lower]
+        results.append((not leaked, f"no facts copied from the examples ({leaked})"))
     for fact in case.get("must_include", []):
         results.append((fact.lower() in lower, f"includes '{fact}'"))
     if case["kind"] == "promo":
@@ -211,7 +242,10 @@ def run_case(case, model, out_dir, attempt):
     with tempfile.TemporaryDirectory(prefix="lpw-test-") as workspace:
         skills = Path(workspace, ".claude", "skills")
         skills.mkdir(parents=True)
-        shutil.copytree(SKILL_DIR, skills / SKILL_DIR.name)
+        # Leave out the developer's own examples.md so every run sees the same skill.
+        shutil.copytree(SKILL_DIR, skills / SKILL_DIR.name, ignore=shutil.ignore_patterns("examples.md"))
+        if case.get("examples"):
+            (skills / SKILL_DIR.name / "examples.md").write_text(case["examples"], encoding="utf-8")
         subprocess.run(["git", "init", "-q"], cwd=workspace, check=True)
         try:
             run = run_claude(case["prompt"], workspace, model)
