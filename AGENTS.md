@@ -31,7 +31,7 @@ cp -r gdg-linkedin-post-writer ~/.claude/skills/
 
 - The rules in `SKILL.md` apply to the skill's own prose too: Australian spelling, plain words, no em dashes, no emojis.
 - Keep rules consistent across sections. The format rules, post-type structures and the closing checklist overlap on purpose (e.g. hashtag limit, link on its own line); a change to one usually needs the others updated.
-- The README suggests adding real example posts under an "Examples" heading in `SKILL.md` to sharpen the voice. Only use posts the user supplies; never invent examples presented as real.
+- Users keep their own example posts in `gdg-linkedin-post-writer/examples.md`, which the skill reads if it exists. That file belongs to the user, so it's gitignored and must never be committed or shipped: a release that included one would overwrite theirs on update. Don't put examples in `SKILL.md` either. Never invent examples presented as real.
 
 ## Testing
 

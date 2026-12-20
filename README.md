@@ -18,13 +18,13 @@ Install the agent skill from https://github.com/gdgsydney/linkedin-writing-skill
 cp -r gdg-linkedin-post-writer ~/.claude/skills/
 ```
 
-**Claude (claude.ai / desktop):** zip the skill folder and upload it under Settings > Capabilities > Skills.
+**Claude (claude.ai / desktop):** zip the skill folder and upload it under Settings > Capabilities > Skills. If you have an `examples.md` (see [Customise](#customise)), put it in the folder before you zip it.
 
 ```bash
 zip -r gdg-linkedin-post-writer.skill gdg-linkedin-post-writer
 ```
 
-**Tools without skills support** (custom GPTs, Gemini Gems, project instructions, a system prompt): paste the body of `SKILL.md` (everything below the `---` frontmatter) into the custom instructions.
+**Tools without skills support** (custom GPTs, Gemini Gems, project instructions, a system prompt): paste the body of `SKILL.md` (everything below the `---` frontmatter) into the custom instructions. Paste any example posts of your own after it.
 
 ## Use
 
@@ -39,10 +39,10 @@ Installed copies don't update themselves. If your assistant can browse, the skil
 **Agents that can run commands:** paste this prompt to update a copied or git install.
 
 ```text
-Update the gdg-linkedin-post-writer agent skill from https://github.com/gdgsydney/linkedin-writing-skill. Find it in your skills directory. If it's a link into a git clone, run git pull in that clone. Otherwise replace the folder with the gdg-linkedin-post-writer folder from the latest release, but first compare my copy with the release tag matching its metadata.version. If I made edits, show them and ask before replacing. Also remove any old linkedin-post-writer folder or link. Then tell me the old and new version.
+Update the gdg-linkedin-post-writer agent skill from https://github.com/gdgsydney/linkedin-writing-skill. Find it in your skills directory. If it's a link into a git clone, run git pull in that clone. Otherwise replace the folder with the gdg-linkedin-post-writer folder from the latest release, but first compare my copy with the release tag matching its metadata.version. If I made edits, show them and ask before replacing. Keep my examples.md if there is one: it's mine and isn't part of the release. Also remove any old linkedin-post-writer folder or link. Then tell me the old and new version.
 ```
 
-To update a copied install by hand, reinstall it. That replaces the folder, so redo any edits you made to your copy.
+To update a copied install by hand, copy the new folder over the old one with the `cp -r` command above. Your `examples.md` stays, because the release doesn't include one. If you delete the folder before copying, save `examples.md` first. Any edits you made to `SKILL.md` itself are replaced, so redo them.
 
 **Install with git for easier updates:** clone the repo once and link the skill folder into your skills directory. Updating is then one `git pull`. Example for Claude Code (use your tool's skills directory):
 
@@ -58,4 +58,12 @@ If you edit your copy, commit the edits in the clone so `git pull` can merge the
 
 ## Customise
 
-Edit `gdg-linkedin-post-writer/SKILL.md`. The voice, format rules and post structures are plain markdown. Add one or two real posts you like under an "Examples" heading to sharpen the voice.
+**Example posts:** create `gdg-linkedin-post-writer/examples.md` in your installed copy and paste in one or two real posts you like. The skill reads it before drafting and matches its voice. It uses the examples for style only, never their facts. The file is yours: releases never include it, so updating the skill leaves it alone (git installs ignore it too). Put each post under its own heading, for example:
+
+```markdown
+## Promo for our March meetup
+
+(the post, exactly as it went out)
+```
+
+**Rules:** edit `gdg-linkedin-post-writer/SKILL.md`. The voice, format rules and post structures are plain markdown. Updates replace this file, so keep a note of your changes or use the git install and commit them.
