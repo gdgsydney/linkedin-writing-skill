@@ -32,7 +32,21 @@ Ask your assistant to "write a LinkedIn post for [event]" and link the event pag
 
 ## Update
 
-Installed copies don't update themselves. Compare `metadata.version` at the top of your installed `SKILL.md` with the latest in [CHANGELOG.md](CHANGELOG.md), and reinstall if yours is older.
+Installed copies don't update themselves. If your assistant can browse, the skill checks for a newer release once per conversation and adds a line under the post when there is one. It only reads the version number from GitHub and never changes your copy. You can also compare `metadata.version` at the top of your installed `SKILL.md` with [CHANGELOG.md](CHANGELOG.md).
+
+To update a copied install, reinstall it. That replaces the folder, so redo any edits you made to your copy.
+
+**Install with git for easier updates:** clone the repo once and link the skill folder into your skills directory. Updating is then one `git pull`. Example for Claude Code (use your tool's skills directory):
+
+```bash
+git clone https://github.com/gdgsydney/linkedin-writing-skill.git ~/linkedin-writing-skill
+ln -s ~/linkedin-writing-skill/linkedin-post-writer ~/.claude/skills/linkedin-post-writer
+
+# later, to update
+git -C ~/linkedin-writing-skill pull
+```
+
+If you edit your copy, commit the edits in the clone so `git pull` can merge them. If your tool doesn't pick up linked folders, use the copy install instead.
 
 ## Customise
 
