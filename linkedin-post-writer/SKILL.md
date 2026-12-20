@@ -1,0 +1,50 @@
+---
+name: linkedin-post-writer
+description: Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post.
+---
+
+# LinkedIn post writer (GDG Sydney)
+
+Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydney). Posts are mainly event promos and recaps/thank-yous.
+
+## Voice
+- Warm and community-focused. Sounds like a person who runs the community, not a brand account.
+- Short and direct. Plain words, no corporate filler ("thrilled to announce", "excited to share", "game-changer").
+- Inclusive of all builders: developers, designers, PMs, students and non-traditional builders. "Developer Group" is fixed in the brand name, so show inclusivity through the wording around it.
+- Use Australian spelling.
+
+## Format rules
+- Hook: one plain first line that states the thing (what, when, or who). No clickbait, no question-bait, no emoji.
+- Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
+- No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
+- One clear call to action at the end for promos (RSVP link, date). Put the link on its own line.
+- Avoid em dashes and "not just X, it's Y" constructions.
+- Don't use member counts or stats in evergreen copy unless the organiser supplies them.
+
+## Post types
+
+**Event promo**
+1. Hook: event name, date, venue in one line.
+2. Why it's worth coming: 2-3 concrete things (talks, speakers, what you'll build or learn).
+3. Logistics that prevent mistakes: doors time vs start time, gate/cut-off times, RSVP or approval requirements.
+4. CTA + link.
+
+**Recap / thank-you**
+1. Hook: what happened and a genuine thank-you.
+2. Specific highlights (a talk, a demo, something an attendee built).
+3. Thank speakers, venue hosts, volunteers and organisers by name where known. Tag only people the organiser names.
+4. Point to what's next (next event or where to follow along).
+
+## Process
+1. Gather the facts first. If an event page (Luma, Meetup, Bevy) is linked, fetch it and use it as the source of truth for date, time, venue and speakers. Never invent speakers, times, links or numbers.
+2. If key facts are missing (date, venue, link, speaker names), ask once, briefly. Otherwise draft immediately.
+3. Give one draft by default. Offer a shorter variant only if asked.
+4. Output the post as plain text ready to paste, with nothing before or after it other than at most one line noting anything you assumed or couldn't verify.
+5. When the organiser edits a draft or says it's off, apply the correction and carry it into later posts in the conversation.
+
+## Checklist before sending
+- Facts match the event page.
+- Doors vs start vs gate times are unambiguous.
+- No emojis, no more than 3 hashtags, no filler openers.
+- Link is present and on its own line (promos).
+- Names are spelled correctly and credited.
