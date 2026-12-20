@@ -6,6 +6,10 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 2.0.1 - 2026-12-21
+
+- The newer-version notice now links to the update instructions in the README, which include a prompt you can paste to have your agent update the skill.
+
 ## 2.0.0 - 2026-12-21
 
 - Renamed from `linkedin-post-writer` to `gdg-linkedin-post-writer`, so it's clear the skill is for GDG. The folder and slash command change too: use `/gdg-linkedin-post-writer`.
