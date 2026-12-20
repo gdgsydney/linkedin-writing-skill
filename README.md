@@ -1,8 +1,16 @@
 # linkedin-post-writer
 
-A Claude skill for writing LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Warm, short, no emojis, minimal hashtags.
+An agent skill for writing LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Warm, short, no emojis, minimal hashtags.
+
+It uses the open [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md`), so it works in any tool that supports skills, and the instructions are plain markdown for tools that don't.
 
 ## Install
+
+**Tools with skills support:** copy the `linkedin-post-writer` folder into the tool's skills directory. Check your tool's docs for the path. For example, Claude Code:
+
+```bash
+cp -r linkedin-post-writer ~/.claude/skills/
+```
 
 **Claude (claude.ai / desktop):** zip the skill folder and upload it under Settings > Capabilities > Skills.
 
@@ -10,16 +18,12 @@ A Claude skill for writing LinkedIn posts for GDG Sydney: event promos, recaps a
 zip -r linkedin-post-writer.skill linkedin-post-writer
 ```
 
-**Claude Code:** copy the folder into your skills directory.
-
-```bash
-cp -r linkedin-post-writer ~/.claude/skills/
-```
+**Tools without skills support** (custom GPTs, Gemini Gems, project instructions, a system prompt): paste the body of `SKILL.md` (everything below the `---` frontmatter) into the custom instructions.
 
 ## Use
 
-Ask Claude to "write a LinkedIn post for [event]" and link the event page (Luma, Meetup, Bevy). The skill fetches the details and drafts a post.
+Ask your assistant to "write a LinkedIn post for [event]" and link the event page (Luma, Meetup, Bevy). If the assistant can browse, it fetches the details and drafts a post. If it can't, paste the event details in.
 
 ## Customise
 
-Edit `linkedin-post-writer/SKILL.md`. The voice, format rules and post structures are plain markdown. Add one or two real posts you like under a "Examples" heading to sharpen the voice.
+Edit `linkedin-post-writer/SKILL.md`. The voice, format rules and post structures are plain markdown. Add one or two real posts you like under an "Examples" heading to sharpen the voice.
