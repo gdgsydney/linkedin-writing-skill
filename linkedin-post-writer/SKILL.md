@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-writer
-description: Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post.
+description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -36,7 +36,7 @@ Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydn
 4. Point to what's next (next event or where to follow along).
 
 ## Process
-1. Gather the facts first. If an event page (Luma, Meetup, Bevy) is linked, fetch it and use it as the source of truth for date, time, venue and speakers. Never invent speakers, times, links or numbers.
+1. Gather the facts first. If an event page (Luma, Meetup, Bevy) is linked, fetch it and use it as the source of truth for date, time, venue and speakers. If you can't open the link, say so and ask the organiser to paste the event details. Never invent speakers, times, links or numbers.
 2. If key facts are missing (date, venue, link, speaker names), ask once, briefly. Otherwise draft immediately.
 3. Give one draft by default. Offer a shorter variant only if asked.
 4. Output the post as plain text ready to paste, with nothing before or after it other than at most one line noting anything you assumed or couldn't verify.
