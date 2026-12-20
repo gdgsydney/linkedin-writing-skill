@@ -36,7 +36,13 @@ Installed copies don't update themselves. If your assistant can browse, the skil
 
 **Upgrading from 1.x:** in 2.0.0 the skill was renamed from `linkedin-post-writer` to `gdg-linkedin-post-writer`. Delete the old `linkedin-post-writer` folder (or link) from your skills directory, then install the new one. If you keep both, both will try to handle LinkedIn requests.
 
-To update a copied install, reinstall it. That replaces the folder, so redo any edits you made to your copy.
+**Agents that can run commands:** paste this prompt to update a copied or git install.
+
+```text
+Update the gdg-linkedin-post-writer agent skill from https://github.com/gdgsydney/linkedin-writing-skill. Find it in your skills directory. If it's a link into a git clone, run git pull in that clone. Otherwise replace the folder with the gdg-linkedin-post-writer folder from the latest release, but first compare my copy with the release tag matching its metadata.version. If I made edits, show them and ask before replacing. Also remove any old linkedin-post-writer folder or link. Then tell me the old and new version.
+```
+
+To update a copied install by hand, reinstall it. That replaces the folder, so redo any edits you made to your copy.
 
 **Install with git for easier updates:** clone the repo once and link the skill folder into your skills directory. Updating is then one `git pull`. Example for Claude Code (use your tool's skills directory):
 
