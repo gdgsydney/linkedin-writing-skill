@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structure checks for the linkedin-post-writer skill.
+"""Structure checks for the gdg-linkedin-post-writer skill.
 
 Fast, free and deterministic. Run before every commit that touches the skill:
 
@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "linkedin-post-writer"
+SKILL_DIR = ROOT / "gdg-linkedin-post-writer"
 SKILL = SKILL_DIR / "SKILL.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 README = ROOT / "README.md"

@@ -4,13 +4,13 @@ Guidance for coding agents working in this repository.
 
 ## What this repo is
 
-A single agent skill, `linkedin-post-writer`, that drafts LinkedIn posts (event promos, recaps, thank-yous) for GDG Sydney. There is no code or build step: the product is the markdown in `linkedin-post-writer/SKILL.md`.
+A single agent skill, `gdg-linkedin-post-writer`, that drafts LinkedIn posts (event promos, recaps, thank-yous) for GDG Sydney. There is no code or build step: the product is the markdown in `gdg-linkedin-post-writer/SKILL.md`.
 
 The skill must stay portable across agents, not just Claude. It follows the open Agent Skills format (agentskills.io): `name` and `description` frontmatter, with `name` matching the folder. Keep the body free of Claude-specific tools or wording, and don't assume the agent can browse. The README also tells people with no skills support to paste the body in as custom instructions, so it has to read well on its own.
 
 ## Structure
 
-- `linkedin-post-writer/SKILL.md` is the whole skill. Its YAML frontmatter (`name`, `description`) is what agents use to decide when to trigger the skill, so changes to `description` change when it fires. Keep `description` quoted: it contains a colon, and strict YAML parsers reject that unquoted. The body holds voice, format rules, post-type structures, process and a pre-send checklist.
+- `gdg-linkedin-post-writer/SKILL.md` is the whole skill. Its YAML frontmatter (`name`, `description`) is what agents use to decide when to trigger the skill, so changes to `description` change when it fires. Keep `description` quoted: it contains a colon, and strict YAML parsers reject that unquoted. The body holds voice, format rules, post-type structures, process and a pre-send checklist.
 - `README.md` documents install and customisation for end users. Keep it in step if install steps or the skill's scope change.
 
 ## Packaging
@@ -19,10 +19,10 @@ Only claude.ai needs a build step. Other tools take the folder as is.
 
 ```bash
 # claude.ai / desktop: upload the resulting file under Settings > Capabilities > Skills
-zip -r linkedin-post-writer.skill linkedin-post-writer
+zip -r gdg-linkedin-post-writer.skill gdg-linkedin-post-writer
 
 # Claude Code (or any tool's skills directory): install locally to try changes
-cp -r linkedin-post-writer ~/.claude/skills/
+cp -r gdg-linkedin-post-writer ~/.claude/skills/
 ```
 
 `*.skill` build outputs are gitignored; don't commit them.
@@ -50,9 +50,9 @@ Any change to `SKILL.md` gets a version bump in `metadata.version` and a matchin
 The skill's update check (Process step 6 in `SKILL.md`) reads the latest GitHub Release from `https://api.github.com/repos/gdgsydney/linkedin-writing-skill/releases/latest`. A tag or a push to `main` alone doesn't notify anyone. A version is released only when its GitHub Release exists. Pushing and releasing are outward-facing, so ask before doing them.
 
 1. Commit the change with its `metadata.version` bump and `CHANGELOG.md` entry. The structure checks must pass. Run the behaviour tests too if the skill's instructions changed.
-2. Tag it: `git tag -a vX.Y.Z -m "linkedin-post-writer X.Y.Z"`. The tag must match `metadata.version`.
+2. Tag it: `git tag -a vX.Y.Z -m "gdg-linkedin-post-writer X.Y.Z"`. The tag must match `metadata.version`.
 3. Push the commit and tag: `git push --follow-tags origin main`.
-4. Create the Release from the changelog entry: `gh release create vX.Y.Z --verify-tag --title "linkedin-post-writer X.Y.Z" --notes-file <file with that entry's bullets> --latest`.
+4. Create the Release from the changelog entry: `gh release create vX.Y.Z --verify-tag --title "gdg-linkedin-post-writer X.Y.Z" --notes-file <file with that entry's bullets> --latest`.
 5. Confirm the API URL above returns the new `tag_name`.
 
 If the repo is renamed or moved, update the URLs in `SKILL.md` step 6 and in the README in the same release.

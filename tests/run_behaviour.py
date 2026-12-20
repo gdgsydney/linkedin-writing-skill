@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Behaviour tests for the linkedin-post-writer skill.
+"""Behaviour tests for the gdg-linkedin-post-writer skill.
 
 Runs the skill headless through Claude Code (`claude -p`) on sample requests
 and checks each reply against the skill's rules. Each run costs model usage
@@ -29,7 +29,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "linkedin-post-writer"
+SKILL_DIR = ROOT / "gdg-linkedin-post-writer"
 RESULTS_DIR = ROOT / "tests" / "results"
 
 PROMO_DETAILS = (
@@ -56,12 +56,12 @@ RECAP_DETAILS = (
 CASES = [
     {
         "id": "bare-slash-asks-type",
-        "prompt": "/linkedin-post-writer",
+        "prompt": "/gdg-linkedin-post-writer",
         "kind": "ask",
     },
     {
         "id": "promo-slash",
-        "prompt": "/linkedin-post-writer Write a promo post. " + PROMO_DETAILS,
+        "prompt": "/gdg-linkedin-post-writer Write a promo post. " + PROMO_DETAILS,
         "kind": "promo",
         "hook": "Build with AI",
         "must_include": ["Build with AI", "13 March", "Pyrmont", "9:30", "10:15",
@@ -69,7 +69,7 @@ CASES = [
     },
     {
         "id": "recap-slash",
-        "prompt": "/linkedin-post-writer Write a thank-you post. " + RECAP_DETAILS,
+        "prompt": "/gdg-linkedin-post-writer Write a thank-you post. " + RECAP_DETAILS,
         "kind": "recap",
         "hook": "thank",
         "must_include": ["DevFest", "Mei Lin", "Sam O'Brien", "Aisha", "Josh", "UTS"],
@@ -155,7 +155,7 @@ def check_reply(case, run):
     results = [(run["ok"] and bool(text), "got a reply")]
 
     if case.get("expect_skill_tool"):
-        used = any(t["name"] == "Skill" and "linkedin-post-writer" in json.dumps(t["input"]) for t in run["tools"])
+        used = any(t["name"] == "Skill" and "gdg-linkedin-post-writer" in json.dumps(t["input"]) for t in run["tools"])
         results.append((used, "agent loaded the skill from its description"))
 
     if case["kind"] == "ask":

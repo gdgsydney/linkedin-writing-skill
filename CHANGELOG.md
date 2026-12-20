@@ -1,10 +1,16 @@
 # Changelog
 
-Versions of the `linkedin-post-writer` skill. The version lives in `metadata.version` in `linkedin-post-writer/SKILL.md`.
+Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata.version` in `gdg-linkedin-post-writer/SKILL.md`.
 
 - **Major:** changes that alter posts people already rely on, like a new length limit, a different structure or a removed rule.
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
+
+## 2.0.0 - 2026-12-21
+
+- Renamed from `linkedin-post-writer` to `gdg-linkedin-post-writer`, so it's clear the skill is for GDG. The folder and slash command change too: use `/gdg-linkedin-post-writer`.
+- To upgrade, delete your old `linkedin-post-writer` folder from your skills directory and install the new one. If you keep both, both will try to handle LinkedIn requests.
+- If you installed with git, pull, delete the old link in your skills directory and link `gdg-linkedin-post-writer` instead.
 
 ## 1.2.0 - 2026-12-21
 
