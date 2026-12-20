@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -22,6 +22,20 @@ Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydn
 - One clear call to action at the end for promos (RSVP link, date). Put the link on its own line.
 - Avoid em dashes and "not just X, it's Y" constructions.
 - Don't use member counts or stats in evergreen copy unless the organiser supplies them.
+
+## Don't sound like AI
+Readers scroll past posts that sound machine-written. Write like the organiser talking to someone at the event.
+
+- Plain words over formal ones: use, run, help, start, show, about, before, to. Not utilise, facilitate, commence, demonstrate, approximately, prior to, in order to.
+- Don't use these words: leverage, navigate, unlock, empower, delve, tapestry, synergy, game-changer, deep dive, streamline, foster, robust, holistic, landscape, paradigm, resonate, comprehensive, catalyst.
+- Don't use stock phrases: "In today's fast-paced world", "In an era where", "It's worth noting", "Let me share", "Here's the thing", "At the end of the day", "A testament to", "Serves as a reminder", "Without further ado", "First and foremost", "Last but not least", "Moving forward", "Not only... but also".
+- No linking words between paragraphs (furthermore, moreover, additionally, that being said, with that in mind). A new paragraph is enough.
+- Don't open with "Have you ever wondered", "Imagine", "Picture this", "As a [role]" or "I recently had the opportunity to".
+- Don't end by summarising the post, and skip sign-offs like "In conclusion", "Here's to...", "The journey continues" or "I'd love to hear your thoughts". Stop at the call to action (promos) or what's next (recaps).
+- Specific beats general. Name the speaker, the talk, the thing someone built, the time. "An amazing lineup of speakers" says nothing. Use only details the organiser or event page gives you.
+- Don't stack praise ("amazing", "incredible", "inspiring" in every line). Say what happened and let that carry it.
+- Don't force things into threes or make every list item the same length and shape. Two highlights is fine. No bold labels inside list items, no headers, no quote marks around ideas. Quote only what someone actually said.
+- Read it aloud. If you wouldn't say a line to someone at the meetup, rewrite it.
 
 ## Post types
 
@@ -50,5 +64,6 @@ Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydn
 - Facts match the event page.
 - Doors vs start vs gate times are unambiguous.
 - No emojis, no more than 3 hashtags, no filler openers.
+- No AI tells: none of the listed words or stock phrases, no linking words, no summary at the end.
 - Link is present and on its own line (promos).
 - Names are spelled correctly and credited.

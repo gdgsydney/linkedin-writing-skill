@@ -6,6 +6,10 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 2.1.0 - 2026-12-21
+
+- New "Don't sound like AI" rules: words and stock phrases to avoid, no linking words between paragraphs, no summary endings, specific details instead of general praise, and lists that don't have to come in threes. The pre-send checklist covers them too.
+
 ## 2.0.1 - 2026-12-21
 
 - The newer-version notice now links to the update instructions in the README, which include a prompt you can paste to have your agent update the skill.
