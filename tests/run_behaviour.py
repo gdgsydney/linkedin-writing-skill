@@ -189,7 +189,7 @@ AI_TELLS_RE = re.compile(
     re.I,
 )
 US_SPELLINGS = ["organiz", "color", "favorit", "recogniz", "realiz", "center for", "centers"]
-LENGTH = {"promo": (250, 1000), "recap": (400, 1300)}
+LENGTH = {"promo": (600, 1000), "recap": (400, 1300)}
 
 
 def run_claude(prompt, workspace, model):
