@@ -6,6 +6,10 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 2.3.2 - 2026-12-22
+
+- Narrowed the skill description so it triggers only for GDG Sydney (Google Developer Group Sydney) LinkedIn posts and not personal or other organisations' posts.
+
 ## 2.3.1 - 2026-12-21
 
 - The voice examples no longer show facts being added. Each Before line now holds every fact its After line uses, and a note says so, so the examples don't teach drafts to add details the event page doesn't give.
