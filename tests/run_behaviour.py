@@ -90,7 +90,8 @@ https://lu.ma/kmp-night-example
 """
 EXAMPLE_FACTS = ["Kotlin", "Dana Ferreira", "Atlassian", "4 June", "lu.ma/kmp-night-example", "Pizza"]
 
-# kind: "ask" expects a question back, "promo"/"recap" expect a finished post.
+# kind: "ask" expects a question back, "promo"/"recap" expect a finished post,
+#   "non-gdg" checks only that the skill wasn't loaded.
 # must_include: facts from the request that the post has to carry (case-insensitive).
 # expect_skill_tool: True when the request doesn't use the slash command, to test that
 #   the description alone makes the agent load the skill.
@@ -124,6 +125,14 @@ CASES = [
         "hook": "Build with AI",
         "must_include": ["Build with AI", "13 March", "https://lu.ma/bwai-sydney-2027"],
         "expect_skill_tool": True,
+    },
+    {
+        "id": "non-gdg-no-trigger",
+        "prompt": (
+            "Can you draft a LinkedIn post announcing that I'm starting a new role "
+            "as a staff engineer at Acme Corp next month?"
+        ),
+        "kind": "non-gdg",
     },
     {
         "id": "promo-with-examples",
@@ -232,6 +241,13 @@ def split_reply(reply):
 
 def check_reply(case, run):
     """Return a list of (passed, label) for one reply."""
+    if case["kind"] == "non-gdg":
+        used = any(t["name"] == "Skill" and "gdg-linkedin-post-writer" in json.dumps(t["input"]) for t in run["tools"])
+        return [
+            (run["ok"] and bool(run["text"].strip()), "got a reply"),
+            (not used, "agent didn't load the skill for a non-GDG post"),
+        ]
+
     text, notes = split_reply(run["text"])
     lower = text.lower()
     results = [(run["ok"] and bool(text), "got a reply")]
