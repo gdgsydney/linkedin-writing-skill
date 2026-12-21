@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney (Google Developer Group Sydney): event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a GDG Sydney LinkedIn post, not personal or other organisations' posts."
 metadata:
-  version: "2.3.2"
+  version: "2.4.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -30,7 +30,7 @@ Each After uses only the facts in its Before and says them plainly. These show t
 
 ## Format rules
 - Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're running a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
-- Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
+- Length: up to ~1,000 characters for promos and up to ~1,300 for recaps. Shorter is fine for a simple event; don't pad it out. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
 - No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
 - Write people's and organisations' names as plain text, not @mentions. LinkedIn doesn't link pasted @mentions, so the organiser tags them in the composer.
 - Logistics (seats, approval, priority, laptops, prizes, eligibility) go in short plain sentences. Don't announce them with a lead-in line like "A few things to know before you apply:". A paragraph break is enough.
