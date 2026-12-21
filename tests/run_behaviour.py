@@ -63,10 +63,11 @@ BUILDER_NIGHT_DETAILS = (
 VERBATIM_TITLE_DETAILS = (
     "Event: Cloud Study Jam Sydney. Date: Thursday 15 April 2027. "
     "Venue: Google Sydney, 1 Darling Island Rd, Pyrmont. "
-    "Doors open 5:30pm, talks start 6pm. "
-    "Speaker: Nina Alvarez giving a talk titled 'Deep Dive into Gemini' on structured outputs and tool use. "
-    "Bring a laptop for the workshop after. "
-    "RSVP on Luma: https://lu.ma/cloud-study-jam-2027"
+    "Doors open 5:30pm, talks start 6pm, building entry closes at 6:15pm. "
+    "Speakers: Nina Alvarez giving a talk titled 'Deep Dive into Gemini' on structured outputs and tool use, "
+    "and Ben Cho on deploying services on Cloud Run. "
+    "Hands-on workshop after the talks, bring a laptop. "
+    "RSVP on Luma, spots need approval: https://lu.ma/cloud-study-jam-2027"
 )
 
 # Facts from SKILL.md's "Voice example" section. A post about the event above that
@@ -166,7 +167,7 @@ CASES = [
         "prompt": "/gdg-linkedin-post-writer Write a promo post. " + VERBATIM_TITLE_DETAILS,
         "kind": "promo",
         "hook": "Cloud Study Jam",
-        "must_include": ["Cloud Study Jam", "15 April", "Nina Alvarez", "Deep Dive into Gemini",
+        "must_include": ["Cloud Study Jam", "15 April", "Nina Alvarez", "Ben Cho", "Deep Dive into Gemini",
                          "https://lu.ma/cloud-study-jam-2027"],
         "allow_verbatim": ["Deep Dive into Gemini"],
     },
@@ -224,7 +225,7 @@ def run_claude(prompt, workspace, model):
     }
 
 
-NOTE_RE = re.compile(r"^(note:|i |i'|i\u2019)", re.I)
+NOTE_RE = re.compile(r"^(note:|i |i'|i\u2019|the (\w+ )?(link|page|url)\b)", re.I)
 SEPARATOR_RE = re.compile(r"^([-*_=]\s*){3,}$")
 
 
