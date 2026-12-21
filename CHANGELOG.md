@@ -6,7 +6,7 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
-## 2.4.0 - 2026-12-22
+## 2.3.2 - 2026-12-22
 
 - Narrowed the skill description so it triggers only for GDG Sydney (Google Developer Group Sydney) LinkedIn posts and not personal or other organisations' posts.
 - Write people's and organisations' names as plain text instead of `@mentions`, so drafts paste cleanly into LinkedIn's composer.

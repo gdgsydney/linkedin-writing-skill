@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney (Google Developer Group Sydney): event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a GDG Sydney LinkedIn post, not personal or other organisations' posts."
 metadata:
-  version: "2.4.0"
+  version: "2.3.2"
 ---
 
 # LinkedIn post writer (GDG Sydney)
