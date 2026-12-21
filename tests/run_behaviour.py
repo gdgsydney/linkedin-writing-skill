@@ -196,22 +196,34 @@ def run_claude(prompt, workspace, model):
 
 
 NOTE_RE = re.compile(r"^(note:|i |i'|i\u2019)", re.I)
+SEPARATOR_RE = re.compile(r"^([-*_=]\s*){3,}$")
+
+
+def is_note(line):
+    return bool(NOTE_RE.match(line))
 
 
 def split_reply(reply):
     """Split a reply into (post, notes).
 
     The skill allows one note line about assumptions, before or after the post,
-    plus the update notice. Notes are the first or last non-empty lines that
-    read like the agent talking ("I couldn't...", "Note: ...").
+    plus the update notice. Hashtags end a post, so every line after the last
+    hashtag line is a note. Otherwise notes are the first or last non-empty lines
+    that read like the agent talking ("I couldn't...", "Note: "). Separator lines
+    like "---" between the post and a note are dropped, not counted as notes.
     """
-    lines = [l for l in reply.strip().splitlines() if not l.strip().startswith(UPDATE_NOTICE)]
+    lines = [l for l in reply.strip().splitlines()
+             if not l.strip().startswith(UPDATE_NOTICE) and not SEPARATOR_RE.match(l.strip())]
     notes = []
-    while lines and (not lines[0].strip() or NOTE_RE.match(lines[0].strip())):
+    while lines and (not lines[0].strip() or is_note(lines[0].strip())):
         if lines[0].strip():
             notes.append(lines[0].strip())
         lines.pop(0)
-    while lines and (not lines[-1].strip() or NOTE_RE.match(lines[-1].strip())):
+    hashtag_lines = [i for i, l in enumerate(lines) if HASHTAG_RE.search(l)]
+    if hashtag_lines:
+        notes += [l.strip() for l in lines[hashtag_lines[-1] + 1:] if l.strip()]
+        lines = lines[:hashtag_lines[-1] + 1]
+    while lines and (not lines[-1].strip() or is_note(lines[-1].strip())):
         if lines[-1].strip():
             notes.append(lines[-1].strip())
         lines.pop()
