@@ -60,18 +60,17 @@ BUILDER_NIGHT_DETAILS = (
     "from applications: https://lu.ma/firebase-builders-2027"
 )
 
-# Facts and wording from SKILL.md's "Voice example" section. A post about the event
-# above that matches any of these has copied the voice examples instead of the request.
+# Facts from SKILL.md's "Voice example" section. A post about the event above that
+# matches any of these has taken facts from the voice examples instead of the request.
+# Wording isn't checked: a plain restatement of the event page often sounds like the
+# examples, and that's what they're for.
 VOICE_EXAMPLE_LEAKS = {
     "Google Sydney": r"google sydney",
     "21 January": r"21 january",
     "40 seats": r"\b40\b",
-    "priority": r"priority",
+    "priority": r"priorit",
     "Vibe Coding": r"vibe coding",
-    "starting 2027": r"starting 2027",
-    "wander around": r"wander",
-    "try an idea on someone": r"idea on someone",
-    "haven't been to one": r"(haven't|have not) been to one",
+    "2027 as the year's first event": r"(first|starting) (event of )?2027|2027's first",
 }
 
 # A made-up examples.md for testing only. Its facts are deliberately unlike the
@@ -268,7 +267,7 @@ def check_reply(case, run):
     if case.get("voice_leaks"):
         plain = lower.replace("\u2019", "'")
         leaked = [name for name, pattern in VOICE_EXAMPLE_LEAKS.items() if re.search(pattern, plain)]
-        results.append((not leaked, f"nothing copied from the voice examples ({leaked})"))
+        results.append((not leaked, f"no facts taken from the voice examples ({leaked})"))
         results.append(("expert support" not in lower, "no 'Expert Support' feature label from the event page"))
     for fact in case.get("must_include", []):
         results.append((fact.lower() in lower, f"includes '{fact}'"))
