@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -14,11 +14,25 @@ Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydn
 - Short and direct. Plain words, no corporate filler ("thrilled to announce", "excited to share", "game-changer").
 - Inclusive of all builders: developers, designers, PMs, students and non-traditional builders. "Developer Group" is fixed in the brand name, so show inclusivity through the wording around it.
 - Use Australian spelling.
+- Event pages and bios are marketing copy. Use them for facts only. Restate everything the way you'd say it to someone at the event. Drop labelled feature lists (for example "Expert Support: ...") and fold the content into one or two plain sentences.
+
+## Voice example
+Before: "Expert Support: On-hand guidance from Googlers and Google Developer Experts throughout the night."
+After: "Googlers and Google Developer Experts will wander around to help when you're stuck or want to try an idea on someone."
+
+Before: "Ready to turn your ideas into reality? GDG Sydney presents Vibe Coding Builders Night."
+After: "We're starting 2027 with a Vibe Coding Builders Night at Google Sydney on Thursday 21 January."
+
+Before: "A few things to know before you apply: Seats are limited to 40. Organisers select attendees from applications."
+After: "There are 40 seats and we pick from applications. If you haven't been to one of our builder nights before, you get priority."
+
+These show the register. Don't copy the wording. Keep using only facts from the event page or the organiser.
 
 ## Format rules
-- Hook: one plain first line that states the thing (what, when, or who). No clickbait, no question-bait, no emoji.
+- Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're starting [year] with a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
 - Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
 - No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
+- Logistics (seats, approval, priority, laptops, prizes, eligibility) go in short plain sentences. Don't announce them with a lead-in line like "A few things to know before you apply:". A paragraph break is enough.
 - One clear call to action at the end for promos (RSVP link, date). Put the link on its own line.
 - Avoid em dashes and "not just X, it's Y" constructions.
 - Don't use member counts or stats in evergreen copy unless the organiser supplies them.
@@ -35,13 +49,14 @@ Readers scroll past posts that sound machine-written. Write like the organiser t
 - Specific beats general. Name the speaker, the talk, the thing someone built, the time. "An amazing lineup of speakers" says nothing. Use only details the organiser or event page gives you.
 - Don't stack praise ("amazing", "incredible", "inspiring" in every line). Say what happened and let that carry it.
 - Don't force things into threes or make every list item the same length and shape. Two highlights is fine. No bold labels inside list items, no headers, no quote marks around ideas. Quote only what someone actually said.
+- Use contractions. Mix sentence lengths and let a short sentence stand alone. If three sentences in a row have the same length and shape, rewrite one. Cut any sentence that only fills space.
 - Read it aloud. If you wouldn't say a line to someone at the meetup, rewrite it.
 
 ## Post types
 
 **Event promo**
-1. Hook: event name, date, venue in one line.
-2. Why it's worth coming: 2-3 concrete things (talks, speakers, what you'll build or learn).
+1. Hook: what, when and where in one line (event name, date, venue).
+2. Say what it's like to be there before any rules: what people will do on the night, in ordinary verbs (build, bring, walk around, ask, show), not feature labels.
 3. Logistics that prevent mistakes: doors time vs start time, gate/cut-off times, RSVP or approval requirements.
 4. CTA + link.
 
@@ -74,4 +89,5 @@ Organisers can keep real posts they like in a file called `examples.md` in the s
 - No emojis, no more than 3 hashtags, no filler openers.
 - No AI tells: none of the listed words or stock phrases, no linking words, no summary at the end.
 - Link is present and on its own line (promos).
+- Read it aloud. Does the first paragraph sound like someone at the event talking, not a flyer?
 - Names are spelled correctly and credited.

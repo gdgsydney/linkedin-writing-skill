@@ -6,6 +6,12 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - **Minor:** new post types, rules or options that leave existing output alone.
 - **Patch:** wording fixes and clarifications that don't change output.
 
+## 2.3.0 - 2026-12-21
+
+- Drafts sound more like an organiser talking at the event and less like event-page copy. Event pages are used for facts only, labelled feature lists become plain sentences, and logistics go in short sentences without a lead-in line.
+- The hook can be a "we" sentence as well as a name-date-venue line. Promos say what people will do on the night before the rules.
+- New rules on contractions and varied sentence length, before/after voice examples, and a read-aloud check on the first paragraph.
+
 ## 2.2.0 - 2026-12-21
 
 - Keep your own example posts in `gdg-linkedin-post-writer/examples.md` and the skill matches their voice. The file isn't part of the skill, so updating the skill doesn't touch it. Examples set the style only: the skill never copies facts from them, and its rules win where an example breaks one.
