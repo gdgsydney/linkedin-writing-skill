@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney (Google Developer Group Sydney): event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a GDG Sydney LinkedIn post, not personal or other organisations' posts."
 metadata:
-  version: "2.3.2"
+  version: "2.4.0"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -32,6 +32,7 @@ Each After uses only the facts in its Before and says them plainly. These show t
 - Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're running a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
 - Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
 - No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
+- Write people's and organisations' names as plain text, not @mentions. LinkedIn doesn't link pasted @mentions, so the organiser tags them in the composer.
 - Logistics (seats, approval, priority, laptops, prizes, eligibility) go in short plain sentences. Don't announce them with a lead-in line like "A few things to know before you apply:". A paragraph break is enough.
 - One clear call to action at the end for promos (RSVP link, date). Put the link on its own line.
 - Avoid em dashes and "not just X, it's Y" constructions.
@@ -43,6 +44,7 @@ Readers scroll past posts that sound machine-written. Write like the organiser t
 - Plain words over formal ones: use, run, help, start, show, about, before, to. Not utilise, facilitate, commence, demonstrate, approximately, prior to, in order to.
 - Don't use these words: leverage, navigate, unlock, empower, delve, tapestry, synergy, game-changer, deep dive, streamline, foster, robust, holistic, landscape, paradigm, resonate, comprehensive, catalyst.
 - Don't use stock phrases: "In today's fast-paced world", "In an era where", "It's worth noting", "Let me share", "Here's the thing", "At the end of the day", "A testament to", "Serves as a reminder", "Without further ado", "First and foremost", "Last but not least", "Moving forward", "Not only... but also".
+- Keep verbatim event names, talk titles and quotes as given, even if they include one of the words above.
 - No linking words between paragraphs (furthermore, moreover, additionally, that being said, with that in mind). A new paragraph is enough.
 - Don't open with "Have you ever wondered", "Imagine", "Picture this", "As a [role]" or "I recently had the opportunity to".
 - Don't end by summarising the post, and skip sign-offs like "In conclusion", "Here's to...", "The journey continues" or "I'd love to hear your thoughts". Stop at the call to action (promos) or what's next (recaps).
@@ -63,7 +65,7 @@ Readers scroll past posts that sound machine-written. Write like the organiser t
 **Recap / thank-you**
 1. Hook: what happened and a genuine thank-you.
 2. Specific highlights (a talk, a demo, something an attendee built).
-3. Thank speakers, venue hosts, volunteers and organisers by name where known. Tag only people the organiser names.
+3. Thank speakers, venue hosts, volunteers and organisers by name where known. Credit only people the organiser names, as plain names (no @mentions).
 4. Point to what's next (next event or where to follow along).
 
 ## Your examples
@@ -87,7 +89,7 @@ Organisers can keep real posts they like in a file called `examples.md` in the s
 - Facts match the event page.
 - Doors vs start vs gate times are unambiguous.
 - No emojis, no more than 3 hashtags, no filler openers.
-- No AI tells: none of the listed words or stock phrases, no linking words, no summary at the end.
+- No AI tells: none of the listed words or stock phrases (outside verbatim event or talk titles), no linking words, no summary at the end.
 - Link is present and on its own line (promos).
 - Read it aloud. Does the first paragraph sound like someone at the event talking, not a flyer?
-- Names are spelled correctly and credited.
+- Names are spelled correctly, written as plain text (no @mentions), and only for people the organiser named.
