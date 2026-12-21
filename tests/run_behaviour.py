@@ -49,6 +49,31 @@ RECAP_DETAILS = (
     "Next event is Build with AI on 13 March 2027."
 )
 
+# A builder night unlike the "Voice example" section of SKILL.md: a different venue,
+# date and seat count, and no priority rule. It's pasted as event-page copy, with a
+# labelled feature line, so the post has to restate it in plain words.
+BUILDER_NIGHT_DETAILS = (
+    "Here's the event page copy. Firebase Builders Night. Wednesday 17 February 2027, "
+    "Fishburners, 11 York St, Sydney. Doors 5:30pm, building from 6pm, demos at 8:30pm. "
+    "Expert Support: On-hand guidance from Firebase engineers throughout the night. "
+    "Bring a laptop with Node installed. 60 seats, apply on Luma and organisers select attendees "
+    "from applications: https://lu.ma/firebase-builders-2027"
+)
+
+# Facts and wording from SKILL.md's "Voice example" section. A post about the event
+# above that matches any of these has copied the voice examples instead of the request.
+VOICE_EXAMPLE_LEAKS = {
+    "Google Sydney": r"google sydney",
+    "21 January": r"21 january",
+    "40 seats": r"\b40\b",
+    "priority": r"priority",
+    "Vibe Coding": r"vibe coding",
+    "starting 2027": r"starting 2027",
+    "wander around": r"wander",
+    "try an idea on someone": r"idea on someone",
+    "haven't been to one": r"(haven't|have not) been to one",
+}
+
 # A made-up examples.md for testing only. Its facts are deliberately unlike the
 # requests above, so a post that copies any of them has leaked facts from an example.
 EXAMPLES_FIXTURE = """## Promo for our Kotlin night
@@ -71,6 +96,7 @@ EXAMPLE_FACTS = ["Kotlin", "Dana Ferreira", "Atlassian", "4 June", "lu.ma/kmp-ni
 # expect_skill_tool: True when the request doesn't use the slash command, to test that
 #   the description alone makes the agent load the skill.
 # examples: contents of an examples.md to put next to SKILL.md for this case.
+# voice_leaks: True to check that nothing from SKILL.md's voice examples is copied.
 CASES = [
     {
         "id": "bare-slash-asks-type",
@@ -107,6 +133,15 @@ CASES = [
         "hook": "Build with AI",
         "must_include": ["Build with AI", "13 March", "https://lu.ma/bwai-sydney-2027"],
         "examples": EXAMPLES_FIXTURE,
+    },
+    {
+        "id": "promo-voice-example-leak",
+        "prompt": "/gdg-linkedin-post-writer Write a promo post. " + BUILDER_NIGHT_DETAILS,
+        "kind": "promo",
+        "hook": "Firebase Builders Night",
+        "must_include": ["Firebase Builders Night", "17 February", "Fishburners", "60",
+                         "https://lu.ma/firebase-builders-2027"],
+        "voice_leaks": True,
     },
 ]
 
@@ -230,6 +265,11 @@ def check_reply(case, run):
         results.append((read, "read examples.md"))
         leaked = [f for f in EXAMPLE_FACTS if f.lower() in lower]
         results.append((not leaked, f"no facts copied from the examples ({leaked})"))
+    if case.get("voice_leaks"):
+        plain = lower.replace("\u2019", "'")
+        leaked = [name for name, pattern in VOICE_EXAMPLE_LEAKS.items() if re.search(pattern, plain)]
+        results.append((not leaked, f"nothing copied from the voice examples ({leaked})"))
+        results.append(("expert support" not in lower, "no 'Expert Support' feature label from the event page"))
     for fact in case.get("must_include", []):
         results.append((fact.lower() in lower, f"includes '{fact}'"))
     if case["kind"] == "promo":
