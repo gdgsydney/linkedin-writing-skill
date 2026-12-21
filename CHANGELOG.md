@@ -9,7 +9,7 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 ## 2.3.1 - 2026-12-21
 
 - The voice examples no longer show facts being added. Each Before line now holds every fact its After line uses, and a note says so, so the examples don't teach drafts to add details the event page doesn't give.
-- The hook template no longer starts "We're starting [year] with", which led drafts to call an event the year's first without being told.
+- The hook template no longer starts "We're starting [year] with", which could lead drafts to call an event the year's first without being told.
 - The first voice example's After line is shorter.
 
 ## 2.3.0 - 2026-12-21
