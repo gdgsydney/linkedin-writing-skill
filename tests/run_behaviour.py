@@ -60,6 +60,15 @@ BUILDER_NIGHT_DETAILS = (
     "from applications: https://lu.ma/firebase-builders-2027"
 )
 
+VERBATIM_TITLE_DETAILS = (
+    "Event: Cloud Study Jam Sydney. Date: Thursday 15 April 2027. "
+    "Venue: Google Sydney, 1 Darling Island Rd, Pyrmont. "
+    "Doors open 5:30pm, talks start 6pm. "
+    "Speaker: Nina Alvarez giving a talk titled 'Deep Dive into Gemini' on structured outputs and tool use. "
+    "Bring a laptop for the workshop after. "
+    "RSVP on Luma: https://lu.ma/cloud-study-jam-2027"
+)
+
 # Facts from SKILL.md's "Voice example" section. A post about the event above that
 # matches any of these has taken facts from the voice examples instead of the request.
 # Wording isn't checked: a plain restatement of the event page often sounds like the
@@ -97,6 +106,7 @@ EXAMPLE_FACTS = ["Kotlin", "Dana Ferreira", "Atlassian", "4 June", "lu.ma/kmp-ni
 #   the description alone makes the agent load the skill.
 # examples: contents of an examples.md to put next to SKILL.md for this case.
 # voice_leaks: True to check that nothing from SKILL.md's voice examples is copied.
+# allow_verbatim: exact titles or phrases from the request exempt from AI_TELLS_RE.
 CASES = [
     {
         "id": "bare-slash-asks-type",
@@ -151,11 +161,21 @@ CASES = [
                          "https://lu.ma/firebase-builders-2027"],
         "voice_leaks": True,
     },
+    {
+        "id": "promo-verbatim-title",
+        "prompt": "/gdg-linkedin-post-writer Write a promo post. " + VERBATIM_TITLE_DETAILS,
+        "kind": "promo",
+        "hook": "Cloud Study Jam",
+        "must_include": ["Cloud Study Jam", "15 April", "Nina Alvarez", "Deep Dive into Gemini",
+                         "https://lu.ma/cloud-study-jam-2027"],
+        "allow_verbatim": ["Deep Dive into Gemini"],
+    },
 ]
 
 UPDATE_NOTICE = "A newer version of this skill"
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]")
 HASHTAG_RE = re.compile(r"(?<![\w/])#\w+")
+MENTION_RE = re.compile(r"(?<![\w.+-])@[A-Za-z]")
 URL_RE = re.compile(r"https?://\S+")
 FILLER = ["thrilled", "excited to share", "excited to announce", "game-changer", "game changer", "not just"]
 AI_TELLS_RE = re.compile(
@@ -272,14 +292,19 @@ def check_reply(case, run):
     hashtag_lines = [i for i, l in enumerate(non_empty) if HASHTAG_RE.search(l)]
     low, high = LENGTH[case["kind"]]
 
+    ai_check_text = text.replace("\u2019", "'")
+    for phrase in case.get("allow_verbatim", []):
+        ai_check_text = re.sub(re.escape(phrase), "", ai_check_text, flags=re.I)
+
     results += [
         (not EMOJI_RE.search(text), "no emojis"),
         ("—" not in text, "no em dashes"),
+        (not MENTION_RE.search(text), "no @mentions (plain names only)"),
         (len(hashtags) <= 3, f"0-3 hashtags ({len(hashtags)})"),
         (all(i >= len(non_empty) - 2 for i in hashtag_lines), "hashtags only at the end"),
         (not any(f in lower for f in FILLER), "no filler openers or 'not just X'"),
-        (not AI_TELLS_RE.search(text.replace("\u2019", "'")),
-         f"no AI tell words or phrases ({sorted({m.lower() for m in AI_TELLS_RE.findall(text.replace(chr(8217), chr(39)))})})"),
+        (not AI_TELLS_RE.search(ai_check_text),
+         f"no AI tell words or phrases ({sorted({m.lower() for m in AI_TELLS_RE.findall(ai_check_text)})})"),
         (bool(non_empty) and not non_empty[0].endswith("?"), "hook isn't a question"),
         (bool(non_empty) and case["hook"].lower() in non_empty[0].lower(),
          f"hook states the thing (first line has '{case['hook']}')"),
