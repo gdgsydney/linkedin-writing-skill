@@ -11,6 +11,7 @@ Versions of the `gdg-linkedin-post-writer` skill. The version lives in `metadata
 - Narrowed the skill description so it triggers only for GDG Sydney (Google Developer Group Sydney) LinkedIn posts and not personal or other organisations' posts.
 - Write people's and organisations' names as plain text instead of `@mentions`, so drafts paste cleanly into LinkedIn's composer.
 - Keep verbatim event names, talk titles and quotes as given even when they contain a word from the banned list.
+- Clarified that the what/when/where hook format is for promos, while recap hooks lead with what happened and a thank-you.
 
 ## 2.3.1 - 2026-12-21
 

@@ -29,7 +29,7 @@ After: "There are 40 seats and we pick from applications. If you haven't been to
 Each After uses only the facts in its Before and says them plainly. These show the register. Don't copy the wording. Keep using only facts from the event page or the organiser.
 
 ## Format rules
-- Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're running a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
+- Hook: one plain first line. For promos, state what, when and where, either as a "we" sentence ("We're running a [event name] at [venue] on [day and date].") or a name-date-venue line. For recaps, lead with what happened and a genuine thank-you. No clickbait, no question-bait, no emoji.
 - Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
 - No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
 - Write people's and organisations' names as plain text, not @mentions. LinkedIn doesn't link pasted @mentions, so the organiser tags them in the composer.
