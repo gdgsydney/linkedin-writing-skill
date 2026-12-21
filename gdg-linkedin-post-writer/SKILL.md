@@ -2,7 +2,7 @@
 name: gdg-linkedin-post-writer
 description: "Write LinkedIn posts for GDG Sydney: event promos, recaps and thank-yous. Use when asked to draft, rewrite or tighten a LinkedIn post."
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # LinkedIn post writer (GDG Sydney)
@@ -18,18 +18,18 @@ Draft LinkedIn posts for an organiser of GDG Sydney (Google Developer Group Sydn
 
 ## Voice example
 Before: "Expert Support: On-hand guidance from Googlers and Google Developer Experts throughout the night."
-After: "Googlers and Google Developer Experts will wander around to help when you're stuck or want to try an idea on someone."
+After: "Googlers and Google Developer Experts will be around all night if you get stuck."
 
-Before: "Ready to turn your ideas into reality? GDG Sydney presents Vibe Coding Builders Night."
+Before: "Ready to turn your ideas into reality? GDG Sydney presents Vibe Coding Builders Night, our first event of 2027. Thursday 21 January, Google Sydney."
 After: "We're starting 2027 with a Vibe Coding Builders Night at Google Sydney on Thursday 21 January."
 
-Before: "A few things to know before you apply: Seats are limited to 40. Organisers select attendees from applications."
+Before: "A few things to know before you apply: Seats are limited to 40. Organisers select attendees from applications. First-time attendees are prioritised."
 After: "There are 40 seats and we pick from applications. If you haven't been to one of our builder nights before, you get priority."
 
-These show the register. Don't copy the wording. Keep using only facts from the event page or the organiser.
+Each After uses only the facts in its Before and says them plainly. These show the register. Don't copy the wording. Keep using only facts from the event page or the organiser.
 
 ## Format rules
-- Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're starting [year] with a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
+- Hook: one plain first line that states what, when and where. It can be a "we" sentence ("We're running a [event name] at [venue] on [day and date].") or a name-date-venue line. No clickbait, no question-bait, no emoji.
 - Length: 600-1,000 characters for promos, up to ~1,300 for recaps. Short paragraphs of 1-2 lines with blank lines between. No walls of text.
 - No emojis. 0-3 hashtags at the very end (e.g. #GDGSydney). No hashtag spam.
 - Logistics (seats, approval, priority, laptops, prizes, eligibility) go in short plain sentences. Don't announce them with a lead-in line like "A few things to know before you apply:". A paragraph break is enough.
